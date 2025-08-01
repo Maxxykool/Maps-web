@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css"><link rel="stylesheet" href="css/L.Control.Locate.min.css">
+        <link rel="stylesheet" href="css/qgis2web.css"><link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet-control-geocoder.Geocoder.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
+        <style>
+        #map {
+            width: 1269px;
+            height: 755px;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script><script src="js/L.Control.Locate.min.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet-control-geocoder.Geocoder.js"></script>
+        <script src="js/leaflet-measure.js"></script>
+        <script src="data/_0.js"></script>
+        <script src="data/2025_CRS_DDMain_2.js"></script>
+        <script src="data/Water_Bodies_3.js"></script>
+        <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString') {
+              highlightLayer.setStyle({
+                color: '#ffff00',
+              });
+            } else {
+              highlightLayer.setStyle({
+                fillColor: '#ffff00',
+                fillOpacity: 1
+              });
+            }
+        }
+        var map = L.map('map', {
+            zoomControl:true, maxZoom:28, minZoom:1
+        })
+        var hash = new L.Hash(map);
+        map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        L.control.locate({locateOptions: {maxZoom: 19}}).addTo(map);
+        var measureControl = new L.Control.Measure({
+            position: 'topleft',
+            primaryLengthUnit: 'meters',
+            secondaryLengthUnit: 'kilometers',
+            primaryAreaUnit: 'sqmeters',
+            secondaryAreaUnit: 'hectares'
+        });
+        measureControl.addTo(map);
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0]
+        .innerHTML = '';
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0]
+        .className += ' fas fa-ruler';
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+            if (bounds_group.getLayers().length) {
+                map.fitBounds(bounds_group.getBounds());
+            }
+        }
+        function pop__0(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (i in e.target._eventParents) {
+                        e.target._eventParents[i].resetStyle(e.target);
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">NAME_1</th>\
+                        <td>' + (feature.properties['NAME_1'] !== null ? autolinker.link(feature.properties['NAME_1'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NAME_2</th>\
+                        <td>' + (feature.properties['NAME_2'] !== null ? autolinker.link(feature.properties['NAME_2'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style__0_0(feature) {
+            switch(String(feature.properties['NAME_2'])) {
+                case 'Abi':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(169,169,169,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Akamkpa':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Akpabuyo':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bakassi':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Bekwarra':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Biase':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Boki':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(169,169,169,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Calabar':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Calabar South':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Etung':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Ikom':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(169,169,169,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Obanliku':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Obubra':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(169,169,169,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Obudu':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Odukpani':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Ogoja':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Yakurr':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'Yala Cross':
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(5,84,90,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane__0',
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(220,166,40,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane__0');
+        map.getPane('pane__0').style.zIndex = 400;
+        map.getPane('pane__0').style['mix-blend-mode'] = 'normal';
+        var layer__0 = new L.geoJson(json__0, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json__0',
+            layerName: 'layer__0',
+            pane: 'pane__0',
+            onEachFeature: pop__0,
+            style: style__0_0,
+        });
+        bounds_group.addLayer(layer__0);
+        map.addLayer(layer__0);
+        map.createPane('pane_Googlrmaps_1');
+        map.getPane('pane_Googlrmaps_1').style.zIndex = 401;
+        var layer_Googlrmaps_1 = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            pane: 'pane_Googlrmaps_1',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 18
+        });
+        layer_Googlrmaps_1;
+        map.addLayer(layer_Googlrmaps_1);
+        function pop_2025_CRS_DDMain_2(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (i in e.target._eventParents) {
+                        e.target._eventParents[i].resetStyle(e.target);
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">State</th>\
+                        <td>' + (feature.properties['ddm004_state'] !== null ? autolinker.link(feature.properties['ddm004_state'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">LGA</th>\
+                        <td>' + (feature.properties['ddm005_lga'] !== null ? autolinker.link(feature.properties['ddm005_lga'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Ward</th>\
+                        <td>' + (feature.properties['ddm006_ward'] !== null ? autolinker.link(feature.properties['ddm006_ward'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Treatment Type</th>\
+                        <td>' + (feature.properties['ddm101a_treatment_type'] !== null ? autolinker.link(feature.properties['ddm101a_treatment_type'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Community</th>\
+                        <td>' + (feature.properties['ddm007_community'] !== null ? autolinker.link(feature.properties['ddm007_community'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Target_HH_members</th>\
+                        <td>' + (feature.properties['ddm201_target_hh_members'] !== null ? autolinker.link(feature.properties['ddm201_target_hh_members'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Members_not_take_drgs</th>\
+                        <td>' + (feature.properties['ddm202_members_not_gvn_drgs'] !== null ? autolinker.link(feature.properties['ddm202_members_not_gvn_drgs'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">All_members_swl_drgs</th>\
+                        <td>' + (feature.properties['ddm203_all_membrs_swallw_drg'] !== null ? autolinker.link(feature.properties['ddm203_all_membrs_swallw_drg'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Lat</th>\
+                        <td>' + (feature.properties['Latitude'] !== null ? autolinker.link(feature.properties['Latitude'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Lon</th>\
+                        <td>' + (feature.properties['Longitude'] !== null ? autolinker.link(feature.properties['Longitude'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Alt</th>\
+                        <td>' + (feature.properties['Altitude'] !== null ? autolinker.link(feature.properties['Altitude'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Accuracy</th>\
+                        <td>' + (feature.properties['Accuracy'] !== null ? autolinker.link(feature.properties['Accuracy'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Source</th>\
+                        <td>' + (feature.properties['source'] !== null ? autolinker.link(feature.properties['source'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_2025_CRS_DDMain_2_0(feature) {
+            switch(String(feature.properties['source'])) {
+                case 'HH/Comm':
+                    return {
+                pane: 'pane_2025_CRS_DDMain_2',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,127,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'School':
+                    return {
+                pane: 'pane_2025_CRS_DDMain_2',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,120,180,1.0)',
+                interactive: true,
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_2025_CRS_DDMain_2',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(207,83,20,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_2025_CRS_DDMain_2');
+        map.getPane('pane_2025_CRS_DDMain_2').style.zIndex = 402;
+        map.getPane('pane_2025_CRS_DDMain_2').style['mix-blend-mode'] = 'normal';
+        var layer_2025_CRS_DDMain_2 = new L.geoJson(json_2025_CRS_DDMain_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_2025_CRS_DDMain_2',
+            layerName: 'layer_2025_CRS_DDMain_2',
+            pane: 'pane_2025_CRS_DDMain_2',
+            onEachFeature: pop_2025_CRS_DDMain_2,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_2025_CRS_DDMain_2_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_2025_CRS_DDMain_2);
+        map.addLayer(layer_2025_CRS_DDMain_2);
+        function pop_Water_Bodies_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (i in e.target._eventParents) {
+                        e.target._eventParents[i].resetStyle(e.target);
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">NATURAL</th>\
+                        <td>' + (feature.properties['NATURAL'] !== null ? autolinker.link(feature.properties['NATURAL'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NAME</th>\
+                        <td>' + (feature.properties['NAME'] !== null ? autolinker.link(feature.properties['NAME'].toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Water_Bodies_3_0() {
+            return {
+                pane: 'pane_Water_Bodies_3',
+                opacity: 1,
+                color: 'rgba(35,35,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(166,206,227,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Water_Bodies_3');
+        map.getPane('pane_Water_Bodies_3').style.zIndex = 403;
+        map.getPane('pane_Water_Bodies_3').style['mix-blend-mode'] = 'normal';
+        var layer_Water_Bodies_3 = new L.geoJson(json_Water_Bodies_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Water_Bodies_3',
+            layerName: 'layer_Water_Bodies_3',
+            pane: 'pane_Water_Bodies_3',
+            onEachFeature: pop_Water_Bodies_3,
+            style: style_Water_Bodies_3_0,
+        });
+        bounds_group.addLayer(layer_Water_Bodies_3);
+        map.addLayer(layer_Water_Bodies_3);
+        var osmGeocoder = new L.Control.Geocoder({
+            collapsed: true,
+            position: 'topleft',
+            text: 'Search',
+            title: 'Testing'
+        }).addTo(map);
+        document.getElementsByClassName('leaflet-control-geocoder-icon')[0]
+        .className += ' fa fa-search';
+        document.getElementsByClassName('leaflet-control-geocoder-icon')[0]
+        .title += 'Search for a place';
+        var baseMaps = {};
+        L.control.layers(baseMaps,{'<img src="legend/Water_Bodies_3.png" /> Water_Bodies': layer_Water_Bodies_3,'2025_CRS_DDMain<br /><table><tr><td style="text-align: center;"><img src="legend/2025_CRS_DDMain_2_HHComm0.png" /></td><td>HH/Comm</td></tr><tr><td style="text-align: center;"><img src="legend/2025_CRS_DDMain_2_School1.png" /></td><td>School</td></tr><tr><td style="text-align: center;"><img src="legend/2025_CRS_DDMain_2_2.png" /></td><td></td></tr></table>': layer_2025_CRS_DDMain_2,"Googlr maps": layer_Googlrmaps_1,'<br /><table><tr><td style="text-align: center;"><img src="legend/_0_Abi0.png" /></td><td>Abi</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Akamkpa1.png" /></td><td>Akamkpa</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Akpabuyo2.png" /></td><td>Akpabuyo</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Bakassi3.png" /></td><td>Bakassi</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Bekwarra4.png" /></td><td>Bekwarra</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Biase5.png" /></td><td>Biase</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Boki6.png" /></td><td>Boki</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Calabar7.png" /></td><td>Calabar</td></tr><tr><td style="text-align: center;"><img src="legend/_0_CalabarSouth8.png" /></td><td>Calabar South</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Etung9.png" /></td><td>Etung</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Ikom10.png" /></td><td>Ikom</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Obanliku11.png" /></td><td>Obanliku</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Obubra12.png" /></td><td>Obubra</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Obudu13.png" /></td><td>Obudu</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Odukpani14.png" /></td><td>Odukpani</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Ogoja15.png" /></td><td>Ogoja</td></tr><tr><td style="text-align: center;"><img src="legend/_0_Yakurr16.png" /></td><td>Yakurr</td></tr><tr><td style="text-align: center;"><img src="legend/_0_YalaCross17.png" /></td><td>Yala Cross</td></tr><tr><td style="text-align: center;"><img src="legend/_0_18.png" /></td><td></td></tr></table>': layer__0,}).addTo(map);
+        setBounds();
+        var i = 0;
+        layer__0.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['NAME_2'] !== null?String('<div style="color: #ffffff; font-size: 8pt; font-weight: bold; font-style: italic; font-family: \'Times New Roman\', sans-serif;">' + layer.feature.properties['NAME_2']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css__0'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer__0]);
+        map.on("zoomend", function(){
+            resetLabels([layer__0]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer__0]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer__0]);
+        });
+        </script>
+    </body>
+</html>
